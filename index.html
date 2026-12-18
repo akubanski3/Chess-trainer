@@ -1,0 +1,883 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Journey Under the Dog – ćwiczenia</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#2a2118;--mut:#6d6257;--acc:#4f46e5;--ok:#1f8a4c;--bad:#c0392b;--line:#e3ddd2}
+@media (prefers-color-scheme:dark){:root{--bg:#1a1714;--card:#262220;--ink:#f1ebe2;--mut:#aaa092;--acc:#8b86ff;--ok:#4cc582;--bad:#ff7b6b;--line:#3a3430}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:16px}
+h1{font-size:1.3rem;margin:.2rem 0}
+.sub{color:var(--mut);margin:0 0 12px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+nav button{flex:1;min-width:120px}
+button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 14px;cursor:pointer}
+button:hover{border-color:var(--acc)}
+button.on,button.primary{background:var(--acc);color:#fff;border-color:var(--acc)}
+button:disabled{opacity:.5;cursor:default}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:12px 0}
+.big{font-size:2rem;text-align:center;margin:18px 0;font-weight:600}
+.ex{color:var(--mut);text-align:center;font-style:italic}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.row>button{flex:1}
+.opts button{display:block;width:100%;text-align:left;margin:6px 0}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
+.opts button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card))}
+.opts button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,var(--card))}
+input[type=text]{font:inherit;width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.bubble{background:color-mix(in srgb,var(--acc) 14%,var(--card));border-radius:14px;padding:12px 14px;margin:8px 0;max-width:90%}
+.me{margin-left:auto;background:color-mix(in srgb,var(--ok) 16%,var(--card))}
+.prog{color:var(--mut);font-size:.9rem;margin-bottom:6px}
+.muted{color:var(--mut);font-size:.9rem}
+.spk{padding:4px 10px;font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>A Journey Under the Dog – ćwiczenia</h1>
+<p class="sub">Poziom początkujący. Słówka i rozmowy z książki.</p>
+<nav id="nav"></nav>
+<div id="app"></div>
+</div>
+<script type="application/json" id="embedded">{
+ "title": "A Journey Under the Dog – ćwiczenia",
+ "level": "beginner",
+ "vocab": [
+  {
+   "en": "dog",
+   "pl": "pies",
+   "example": "Apasz is a big black dog."
+  },
+  {
+   "en": "boy",
+   "pl": "chłopiec",
+   "example": "The boy has a small dog."
+  },
+  {
+   "en": "friend",
+   "pl": "przyjaciel",
+   "example": "Zbyszek has two good friends."
+  },
+  {
+   "en": "bridge",
+   "pl": "most",
+   "example": "A train hit the dog on the bridge."
+  },
+  {
+   "en": "river",
+   "pl": "rzeka",
+   "example": "The boys swim in the river."
+  },
+  {
+   "en": "train",
+   "pl": "pociąg",
+   "example": "They take a train."
+  },
+  {
+   "en": "bone",
+   "pl": "kość",
+   "example": "The dog wants a bone."
+  },
+  {
+   "en": "hungry",
+   "pl": "głodny",
+   "example": "The boys are hungry."
+  },
+  {
+   "en": "thirsty",
+   "pl": "spragniony",
+   "example": "The dog is thirsty."
+  },
+  {
+   "en": "poor",
+   "pl": "biedny",
+   "example": "Zbyszek is poor."
+  },
+  {
+   "en": "brave",
+   "pl": "odważny",
+   "example": "Zbyszek is brave."
+  },
+  {
+   "en": "kind",
+   "pl": "życzliwy, miły",
+   "example": "The doctor is kind."
+  },
+  {
+   "en": "thief",
+   "pl": "złodziej",
+   "example": "The dog catches the thief."
+  },
+  {
+   "en": "hen",
+   "pl": "kura",
+   "example": "The dog brings a hen."
+  },
+  {
+   "en": "forest",
+   "pl": "las",
+   "example": "They sleep in the forest."
+  },
+  {
+   "en": "tent",
+   "pl": "namiot",
+   "example": "They have an old tent."
+  },
+  {
+   "en": "backpack",
+   "pl": "plecak",
+   "example": "Each boy has a backpack."
+  },
+  {
+   "en": "map",
+   "pl": "mapa",
+   "example": "Zdzislaw has a map."
+  },
+  {
+   "en": "letter",
+   "pl": "list",
+   "example": "There is a letter in the paper."
+  },
+  {
+   "en": "money",
+   "pl": "pieniądze",
+   "example": "They have little money."
+  },
+  {
+   "en": "village",
+   "pl": "wieś",
+   "example": "They walk to the next village."
+  },
+  {
+   "en": "house",
+   "pl": "dom",
+   "example": "The house is old and empty."
+  },
+  {
+   "en": "candle",
+   "pl": "świeca",
+   "example": "They light a candle."
+  },
+  {
+   "en": "painter",
+   "pl": "malarz",
+   "example": "Two painters live in the house."
+  },
+  {
+   "en": "cook",
+   "pl": "kucharka",
+   "example": "The cook is big and kind."
+  },
+  {
+   "en": "swim",
+   "pl": "pływać",
+   "example": "Zbyszek can swim very well."
+  },
+  {
+   "en": "sleep",
+   "pl": "spać",
+   "example": "Zdzislaw likes to sleep."
+  },
+  {
+   "en": "walk",
+   "pl": "iść, chodzić",
+   "example": "The boys walk every day."
+  },
+  {
+   "en": "run",
+   "pl": "biec",
+   "example": "The dog runs fast."
+  },
+  {
+   "en": "eat",
+   "pl": "jeść",
+   "example": "They eat bread and sausage."
+  },
+  {
+   "en": "help",
+   "pl": "pomagać",
+   "example": "Please help me!"
+  },
+  {
+   "en": "doctor",
+   "pl": "lekarz",
+   "example": "The doctor helps Zbyszek."
+  },
+  {
+   "en": "priest",
+   "pl": "ksiądz",
+   "example": "The priest is old."
+  },
+  {
+   "en": "pharmacist",
+   "pl": "aptekarz",
+   "example": "The pharmacist is funny."
+  },
+  {
+   "en": "car",
+   "pl": "samochód",
+   "example": "Irena drives a car."
+  },
+  {
+   "en": "rain",
+   "pl": "deszcz",
+   "example": "There is a lot of rain."
+  },
+  {
+   "en": "flood",
+   "pl": "powódź",
+   "example": "The flood is dangerous."
+  },
+  {
+   "en": "child",
+   "pl": "dziecko",
+   "example": "The child is in the water."
+  },
+  {
+   "en": "sick",
+   "pl": "chory",
+   "example": "Zbyszek is sick."
+  },
+  {
+   "en": "shirt",
+   "pl": "koszula",
+   "example": "They sell their shirts."
+  },
+  {
+   "en": "boots",
+   "pl": "buty",
+   "example": "Zdzislaw has big boots."
+  },
+  {
+   "en": "sausage",
+   "pl": "kiełbasa",
+   "example": "They eat a sausage."
+  },
+  {
+   "en": "bread",
+   "pl": "chleb",
+   "example": "Please give me some bread."
+  },
+  {
+   "en": "station",
+   "pl": "dworzec",
+   "example": "They go to the station."
+  },
+  {
+   "en": "ticket",
+   "pl": "bilet",
+   "example": "The conductor checks the ticket."
+  },
+  {
+   "en": "watch",
+   "pl": "zegarek",
+   "example": "Zdzislaw has a silver watch."
+  }
+ ],
+ "gaps": [
+  {
+   "text": "Apasz is a big black ____.",
+   "answer": "dog",
+   "options": [
+    "dog",
+    "hen",
+    "car"
+   ]
+  },
+  {
+   "text": "The boys are ____ . They want bread.",
+   "answer": "hungry",
+   "options": [
+    "hungry",
+    "brave",
+    "kind"
+   ]
+  },
+  {
+   "text": "A train hit the dog on the ____.",
+   "answer": "bridge",
+   "options": [
+    "bridge",
+    "forest",
+    "station"
+   ]
+  },
+  {
+   "text": "The boys sleep in a ____ in the field.",
+   "answer": "tent",
+   "options": [
+    "tent",
+    "car",
+    "house"
+   ]
+  },
+  {
+   "text": "The dog catches the ____.",
+   "answer": "thief",
+   "options": [
+    "thief",
+    "doctor",
+    "priest"
+   ]
+  },
+  {
+   "text": "Zbyszek can ____ very well.",
+   "answer": "swim",
+   "options": [
+    "swim",
+    "sleep",
+    "cook"
+   ]
+  },
+  {
+   "text": "The ____ helps Zbyszek. He is sick.",
+   "answer": "doctor",
+   "options": [
+    "doctor",
+    "painter",
+    "thief"
+   ]
+  },
+  {
+   "text": "Each boy has a ____ on his back.",
+   "answer": "backpack",
+   "options": [
+    "backpack",
+    "bridge",
+    "letter"
+   ]
+  },
+  {
+   "text": "They take a ____ to the next town.",
+   "answer": "train",
+   "options": [
+    "train",
+    "river",
+    "bone"
+   ]
+  },
+  {
+   "text": "It rains a lot. The river is a big ____.",
+   "answer": "flood",
+   "options": [
+    "flood",
+    "shirt",
+    "map"
+   ]
+  },
+  {
+   "text": "Zdzislaw has a silver ____ on his wrist.",
+   "answer": "watch",
+   "options": [
+    "watch",
+    "ticket",
+    "boots"
+   ]
+  },
+  {
+   "text": "The cook is ____. She gives the boys food.",
+   "answer": "kind",
+   "options": [
+    "kind",
+    "sick",
+    "poor"
+   ]
+  },
+  {
+   "text": "The boys are poor. They have little ____.",
+   "answer": "money",
+   "options": [
+    "money",
+    "rain",
+    "bread"
+   ]
+  },
+  {
+   "text": "I write a long ____ to my aunt. I put it in an envelope.",
+   "answer": "letter",
+   "options": [
+    "letter",
+    "candle",
+    "hen"
+   ]
+  },
+  {
+   "text": "The ____ is old. He smiles like a child.",
+   "answer": "priest",
+   "options": [
+    "priest",
+    "thief",
+    "child"
+   ]
+  },
+  {
+   "text": "In the dark house they light a ____.",
+   "answer": "candle",
+   "options": [
+    "candle",
+    "map",
+    "tent"
+   ]
+  },
+  {
+   "text": "Please ____ me! The child is in the water!",
+   "answer": "help",
+   "options": [
+    "help",
+    "eat",
+    "walk"
+   ]
+  },
+  {
+   "text": "The conductor looks at my ____.",
+   "answer": "ticket",
+   "options": [
+    "ticket",
+    "bone",
+    "shirt"
+   ]
+  },
+  {
+   "text": "Zbyszek is ____. He jumps into the river.",
+   "answer": "brave",
+   "options": [
+    "brave",
+    "hungry",
+    "thirsty"
+   ]
+  },
+  {
+   "text": "The two ____ live in the empty house. They paint pictures.",
+   "answer": "painters",
+   "options": [
+    "painters",
+    "doctors",
+    "cooks"
+   ]
+  }
+ ],
+ "listen": [
+  "The dog is black.",
+  "Zbyszek has a dog.",
+  "The boys are hungry.",
+  "We sleep in the forest.",
+  "Please show me your papers.",
+  "I want to send a telegram.",
+  "The doctor is very kind.",
+  "Apasz caught the thief.",
+  "Zbyszek jumped into the river.",
+  "We have little money.",
+  "Thank you very much.",
+  "Where are you going?"
+ ],
+ "dialogues": [
+  {
+   "id": "post",
+   "title": "At the post office",
+   "intro": "Zdzislaw wants to send a telegram. You are Zdzislaw.",
+   "turns": [
+    {
+     "npc": "Good morning. Can I help you?",
+     "choices": [
+      {
+       "text": "Good morning. I want to send a telegram, please.",
+       "ok": true,
+       "feedback": "Dobrze! Grzecznie i jasno."
+      },
+      {
+       "text": "Telegram.",
+       "ok": false,
+       "feedback": "Za krótko i mało grzecznie. Dodaj „please”."
+      },
+      {
+       "text": "I am a dog.",
+       "ok": false,
+       "feedback": "Ta odpowiedź nie pasuje do pytania."
+      }
+     ]
+    },
+    {
+     "npc": "Ten words, please. That is two zlotys.",
+     "choices": [
+      {
+       "text": "Here is the money, please.",
+       "ok": true,
+       "feedback": "Dobrze: „Here is…” to „Oto…”."
+      },
+      {
+       "text": "No money.",
+       "ok": false,
+       "feedback": "To nie jest odpowiedź na prośbę o zapłatę."
+      },
+      {
+       "text": "Thank you, goodbye.",
+       "ok": false,
+       "feedback": "Jeszcze nie zapłaciłeś. Najpierw podaj pieniądze."
+      }
+     ]
+    },
+    {
+     "npc": "I am sorry. This coin is false.",
+     "choices": [
+      {
+       "text": "Oh no! I have another coin.",
+       "ok": true,
+       "feedback": "Świetnie! „Another” znaczy „inny”."
+      },
+      {
+       "text": "You are a thief!",
+       "ok": false,
+       "feedback": "Niegrzeczne. Urzędniczka nie jest winna."
+      },
+      {
+       "text": "I like trains.",
+       "ok": false,
+       "feedback": "Nie pasuje do sytuacji."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doctor",
+   "title": "At the doctor",
+   "intro": "Zbyszek is sick. You are Zdzislaw and you talk to the doctor.",
+   "turns": [
+    {
+     "npc": "What is the matter with your friend?",
+     "choices": [
+      {
+       "text": "He is sick. He is cold and tired.",
+       "ok": true,
+       "feedback": "Dobrze! „What is the matter?” = „Co mu jest?”."
+      },
+      {
+       "text": "He is a boy.",
+       "ok": false,
+       "feedback": "To prawda, ale nie odpowiada na pytanie o chorobę."
+      },
+      {
+       "text": "I am hungry.",
+       "ok": false,
+       "feedback": "Lekarz pyta o przyjaciela, nie o Ciebie."
+      }
+     ]
+    },
+    {
+     "npc": "Does he have a fever?",
+     "choices": [
+      {
+       "text": "Yes, I think so.",
+       "ok": true,
+       "feedback": "Dobrze! „I think so” = „Tak myślę”."
+      },
+      {
+       "text": "Yes, he is brave.",
+       "ok": false,
+       "feedback": "Nie pasuje: pytanie jest o gorączkę."
+      },
+      {
+       "text": "No, thank you.",
+       "ok": false,
+       "feedback": "„No, thank you” to odmowa, np. jedzenia."
+      }
+     ]
+    },
+    {
+     "npc": "Take this medicine. I do not want money.",
+     "choices": [
+      {
+       "text": "Thank you very much, doctor!",
+       "ok": true,
+       "feedback": "Dobrze! Grzecznie podziękowałeś."
+      },
+      {
+       "text": "Give me the money.",
+       "ok": false,
+       "feedback": "Lekarz właśnie powiedział, że nie chce pieniędzy."
+      },
+      {
+       "text": "Where is my dog?",
+       "ok": false,
+       "feedback": "Nie pasuje do rozmowy."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pharmacist",
+   "title": "At the pharmacist",
+   "intro": "The pharmacist needs help. You are Zenobi.",
+   "turns": [
+    {
+     "npc": "Hello, boys! Can you help me?",
+     "choices": [
+      {
+       "text": "Yes, of course. What do you need?",
+       "ok": true,
+       "feedback": "Dobrze! „Of course” = „Oczywiście”."
+      },
+      {
+       "text": "No, go away.",
+       "ok": false,
+       "feedback": "Niegrzeczne."
+      },
+      {
+       "text": "I have a letter.",
+       "ok": false,
+       "feedback": "Nie pasuje do pytania."
+      }
+     ]
+    },
+    {
+     "npc": "I need a show for the priest's name day.",
+     "choices": [
+      {
+       "text": "We can sing and tell funny stories.",
+       "ok": true,
+       "feedback": "Dobrze! „We can…” = „Możemy…”."
+      },
+      {
+       "text": "The priest is old.",
+       "ok": false,
+       "feedback": "To nie jest propozycja pomocy."
+      },
+      {
+       "text": "I do not like shows.",
+       "ok": false,
+       "feedback": "To odmowa, a chłopcy chcą pomóc."
+      }
+     ]
+    },
+    {
+     "npc": "Yes, indeed, sir! That is wonderful!",
+     "choices": [
+      {
+       "text": "Thank you. When is the show?",
+       "ok": true,
+       "feedback": "Dobrze! Pytasz o termin."
+      },
+      {
+       "text": "Yes, indeed, sir!",
+       "ok": false,
+       "feedback": "Powtarzasz kwestię aptekarza, ale nic nie pytasz."
+      },
+      {
+       "text": "I am sleepy.",
+       "ok": false,
+       "feedback": "Nie pasuje do rozmowy."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "car",
+   "title": "Meeting Irena",
+   "intro": "A girl in a green cap stops her car. You are Zbyszek.",
+   "turns": [
+    {
+     "npc": "Hello! Where are you going?",
+     "choices": [
+      {
+       "text": "Hello. We are going west.",
+       "ok": true,
+       "feedback": "Dobrze! „west” = „na zachód”."
+      },
+      {
+       "text": "I am a boy.",
+       "ok": false,
+       "feedback": "To nie odpowiada na pytanie „dokąd?”."
+      },
+      {
+       "text": "Goodbye.",
+       "ok": false,
+       "feedback": "Dopiero się spotkaliście."
+      }
+     ]
+    },
+    {
+     "npc": "Do you want a ride in my car?",
+     "choices": [
+      {
+       "text": "Yes, please. Thank you!",
+       "ok": true,
+       "feedback": "Dobrze! „Yes, please” = „Tak, poproszę”."
+      },
+      {
+       "text": "No, I can swim.",
+       "ok": false,
+       "feedback": "Dziwna odpowiedź i niegrzeczna."
+      },
+      {
+       "text": "What is your name?",
+       "ok": false,
+       "feedback": "To pytanie nie odpowiada na propozycję."
+      }
+     ]
+    },
+    {
+     "npc": "Your dog is eating my lunch!",
+     "choices": [
+      {
+       "text": "I am very sorry!",
+       "ok": true,
+       "feedback": "Dobrze! „I am sorry” = „Przepraszam”."
+      },
+      {
+       "text": "It is a good dog.",
+       "ok": false,
+       "feedback": "To prawda, ale nie przeprosiłeś."
+      },
+      {
+       "text": "I am hungry too.",
+       "ok": false,
+       "feedback": "Nie pasuje: ktoś zjadł jej lunch."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}</script>
+<script>
+"use strict";
+let DATA=null;
+const $=s=>document.querySelector(s);
+const app=$("#app");
+function store(k,v){try{if(v===undefined){return JSON.parse(localStorage.getItem(k)||"null")}localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function norm(s){return s.toLowerCase().replace(/[^a-z0-9' ]/g,"").replace(/\s+/g," ").trim()}
+function speak(t){
+  if(!("speechSynthesis" in window)){return false}
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.85;speechSynthesis.speak(u);return true}catch(e){return false}
+}
+const hasTTS="speechSynthesis" in window;
+
+/* ---------- Fiszki (Leitner) ---------- */
+const INTERVAL=[0,1,2,4,8]; // dni dla pudełek 0..4
+function today(){return Math.floor(Date.now()/86400000)}
+function flash(){
+  const st=store("jud_cards")||{};
+  const dir=store("jud_dir")||"en";
+  const due=DATA.vocab.filter(w=>{const s=st[w.en];return !s||s.due<=today()});
+  let queue=shuffle(due).slice(0,10),i=0,flipped=false,known=0;
+  function save(w,ok){
+    const s=st[w.en]||{box:0,due:0};
+    s.box=ok?Math.min(s.box+1,4):0;s.due=today()+(ok?INTERVAL[s.box]:0);st[w.en]=s;store("jud_cards",st);
+  }
+  function draw(){
+    if(i>=queue.length){
+      const learned=Object.values(st).filter(s=>s.box>=3).length;
+      app.innerHTML=`<div class="card"><h2>Koniec serii</h2><p>Znasz: <b>${known}</b> z ${queue.length}.</p>
+      <p class="muted">Opanowane słówka: ${learned} z ${DATA.vocab.length}. Trudne wrócą szybciej, łatwe za kilka dni.</p>
+      <div class="row"><button class="primary" id="again">Jeszcze jedna seria</button></div></div>`;
+      $("#again").onclick=flash;return;
+    }
+    const w=queue[i];const front=dir==="en"?w.en:w.pl,back=dir==="en"?w.pl:w.en;
+    app.innerHTML=`<div class="card"><div class="prog">Fiszka ${i+1} z ${queue.length} · do nauki dziś: ${due.length}</div>
+    <div class="row"><button id="dir" class="spk">${dir==="en"?"EN → PL":"PL → EN"} (zmień)</button>${hasTTS?'<button id="say" class="spk">🔊 Posłuchaj</button>':""}</div>
+    <div class="big">${esc(front)}</div>
+    ${flipped?`<div class="big ok">${esc(back)}</div><div class="ex">${esc(w.example)}</div>
+    <div class="row"><button id="no">Jeszcze nie</button><button id="yes" class="primary">Znam</button></div>`
+    :`<div class="row"><button id="flip" class="primary">Pokaż odpowiedź</button></div>`}</div>`;
+    $("#dir").onclick=()=>{store("jud_dir",dir==="en"?"pl":"en");flash()};
+    if($("#say"))$("#say").onclick=()=>speak(w.en);
+    if(flipped){$("#yes").onclick=()=>{save(w,true);known++;i++;flipped=false;draw()};$("#no").onclick=()=>{save(w,false);i++;flipped=false;draw()}}
+    else $("#flip").onclick=()=>{flipped=true;if(dir==="pl")speak(w.en);draw()};
+  }
+  if(!queue.length){app.innerHTML=`<div class="card"><h2>Na dziś wszystko!</h2><p>Nie ma słówek do powtórki. Wróć jutro albo zrób inne ćwiczenia.</p><div class="row"><button id="reset">Zacznij od nowa</button></div></div>`;
+    $("#reset").onclick=()=>{store("jud_cards",{});flash()};return}
+  draw();
+}
+
+/* ---------- Luki ---------- */
+function gaps(){
+  const qs=shuffle(DATA.gaps);let i=0,score=0;
+  function draw(){
+    if(i>=qs.length){app.innerHTML=`<div class="card"><h2>Wynik: ${score} / ${qs.length}</h2><div class="row"><button class="primary" id="again">Jeszcze raz</button></div></div>`;$("#again").onclick=gaps;return}
+    const q=qs[i];
+    const html=esc(q.text).replace("____",'<b>_____</b>');
+    app.innerHTML=`<div class="card"><div class="prog">Zdanie ${i+1} z ${qs.length}</div><div class="big" style="font-size:1.3rem">${html}</div>
+    <div class="opts">${shuffle(q.options).map(o=>`<button data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div><div id="fb"></div></div>`;
+    let done=false,tried=false;
+    app.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{
+      if(done)return;const ok=b.dataset.o===q.answer;
+      if(ok){done=true;if(!tried)score++;b.classList.add("right");
+        $("#fb").innerHTML=`<p class="ok">Dobrze!</p><div class="row"><button class="primary" id="next">Dalej</button></div>`;speak(q.text.replace("____",q.answer));
+        $("#next").onclick=()=>{i++;draw()}}
+      else{b.classList.add("wrong");tried=true;b.disabled=true;$("#fb").innerHTML=`<p class="bad">Spróbuj jeszcze raz.</p>`}
+    });
+  }
+  draw();
+}
+
+/* ---------- Słuchaj i pisz ---------- */
+function listen(){
+  const qs=shuffle(DATA.listen).slice(0,8);let i=0,score=0;
+  if(!hasTTS){app.innerHTML=`<div class="card"><h2>Słuchaj i pisz</h2><p>Ta przeglądarka nie potrafi odtwarzać mowy, więc to ćwiczenie jest niedostępne. Spróbuj w Chrome, Edge lub Safari.</p></div>`;return}
+  function draw(){
+    if(i>=qs.length){app.innerHTML=`<div class="card"><h2>Wynik: ${score} / ${qs.length}</h2><div class="row"><button class="primary" id="again">Jeszcze raz</button></div></div>`;$("#again").onclick=listen;return}
+    const q=qs[i];let tries=0;
+    app.innerHTML=`<div class="card"><div class="prog">Zdanie ${i+1} z ${qs.length}</div><p>Posłuchaj i wpisz, co usłyszałeś.</p>
+    <div class="row"><button id="say" class="primary">🔊 Odtwórz</button><button id="slow">🐢 Wolniej</button></div>
+    <p><input type="text" id="inp" autocomplete="off" autocapitalize="off" spellcheck="false"></p>
+    <div class="row"><button id="chk" class="primary">Sprawdź</button><button id="show">Pokaż tekst</button></div><div id="fb"></div></div>`;
+    speak(q);
+    $("#say").onclick=()=>speak(q);
+    $("#slow").onclick=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(q);u.lang="en-US";u.rate=.55;speechSynthesis.speak(u)}catch(e){}};
+    const next=()=>{$("#fb").innerHTML+=`<div class="row"><button class="primary" id="nx">Dalej</button></div>`;$("#nx").onclick=()=>{i++;draw()}};
+    $("#chk").onclick=()=>{
+      if(norm($("#inp").value)===norm(q)){if(tries===0)score++;$("#fb").innerHTML=`<p class="ok">Dobrze! ${esc(q)}</p>`;$("#chk").disabled=true;next()}
+      else{tries++;$("#fb").innerHTML=`<p class="bad">Jeszcze nie. Odtwórz ponownie i spróbuj jeszcze raz.</p>`}
+    };
+    $("#inp").onkeydown=e=>{if(e.key==="Enter")$("#chk").click()};
+    $("#show").onclick=()=>{$("#fb").innerHTML=`<p>Tekst: <b>${esc(q)}</b></p>`;$("#chk").disabled=true;$("#show").disabled=true;next()};
+    $("#inp").focus();
+  }
+  draw();
+}
+
+/* ---------- Rozmowy ---------- */
+function dialogs(){
+  app.innerHTML=`<div class="card"><h2>Wybierz rozmowę</h2><div class="opts">${DATA.dialogues.map((d,k)=>`<button data-k="${k}"><b>${esc(d.title)}</b><br><span class="muted">${esc(d.intro)}</span></button>`).join("")}</div></div>`;
+  app.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>play(+b.dataset.k));
+}
+function play(k){
+  const d=DATA.dialogues[k];let t=0,errors=0,log=[];
+  function draw(){
+    const hist=log.map(m=>`<div class="bubble ${m.me?"me":""}">${esc(m.text)}</div>`).join("");
+    if(t>=d.turns.length){
+      app.innerHTML=`<div class="card"><h2>${esc(d.title)}</h2>${hist}<h3>Gotowe!</h3><p>Pomyłki: <b>${errors}</b>. ${errors===0?"Bez błędu!":"Spróbuj jeszcze raz, żeby było bez pomyłek."}</p>
+      <div class="row"><button id="rep">Jeszcze raz</button><button class="primary" id="menu">Inne rozmowy</button></div></div>`;
+      $("#rep").onclick=()=>play(k);$("#menu").onclick=dialogs;return}
+    const T=d.turns[t];
+    app.innerHTML=`<div class="card"><h2>${esc(d.title)}</h2><p class="muted">${esc(d.intro)}</p>${hist}
+    <div class="bubble">${esc(T.npc)} ${hasTTS?'<button class="spk" id="say">🔊</button>':""}</div>
+    <p class="muted">Co odpowiesz?</p><div class="opts">${shuffle(T.choices).map((c,j)=>`<button data-j="${T.choices.indexOf(c)}">${esc(c.text)}</button>`).join("")}</div><div id="fb"></div></div>`;
+    if($("#say"))$("#say").onclick=()=>speak(T.npc);
+    app.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{
+      const c=T.choices[+b.dataset.j];
+      if(c.ok){log.push({text:T.npc},{text:c.text,me:true});t++;speak(c.text);draw()}
+      else{errors++;b.classList.add("wrong");b.disabled=true;$("#fb").innerHTML=`<p class="bad">${esc(c.feedback)}</p>`}
+    });
+  }
+  draw();
+}
+
+/* ---------- start ---------- */
+const TABS=[["Fiszki",flash],["Luki w zdaniach",gaps],["Słuchaj i pisz",listen],["Rozmowy",dialogs]];
+function init(){
+  const nav=$("#nav");
+  TABS.forEach(([n,f],i)=>{const b=document.createElement("button");b.textContent=n;b.onclick=()=>{nav.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");f()};nav.appendChild(b)});
+  nav.firstChild.click();
+}
+fetch("lessons.json").then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>JSON.parse($("#embedded").textContent)).then(d=>{DATA=d;init()});
+</script>
+</body>
+</html>
